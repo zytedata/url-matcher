@@ -2,6 +2,7 @@
   {
     "description": "Double slash at the start",
     "pattern": "//strange_path/subpath",
+    "expected_warning": null,
     "match": [
       "http://example.com//strange_path/subpath/something_else"
     ],
@@ -12,6 +13,7 @@
     {
     "description": "Wildcard not allowed in query params",
     "pattern": "example.com?id_gen_*&category=shoes",
+    "expected_warning": "SyntaxWarning",
     "match": [
       "http://example.com/prod?id_gen_=&category=shoes"
     ],
@@ -25,6 +27,7 @@
   {
     "description": "Wildcard not allowed in query params (II)",
     "pattern": "example.com/path?*_id=34",
+    "expected_warning": "SyntaxWarning",
     "match": [
       "https://example.com/path?_id=34"
     ],
@@ -35,6 +38,7 @@
   {
     "description": "Wildcard not allowed in query params (III)",
     "pattern": "example.com/path?*_id_*=*",
+    "expected_warning": "SyntaxWarning",
     "match": [
       "https://example.com/path?_id_=34"
     ],
@@ -46,6 +50,7 @@
   {
     "description": "Single wildcard in query parameter",
     "pattern": "example.com/path?*",
+    "expected_warning": "SyntaxWarning",
     "match": [
       "https://example.com/path",
       "https://example.com/path?id=34",
@@ -57,6 +62,7 @@
   {
     "description": "Mix values and wildcards in query params",
     "pattern": "example.com?id=32&id=A*",
+    "expected_warning": null,
     "match": [
       "http://www.example.com/product?otm=2&id=32",
       "http://example.com/prod?id=A45&category=shoes",
@@ -70,6 +76,7 @@
   {
     "description": "Empty query",
     "pattern": "example.com/path?",
+    "expected_warning": null,
     "match": [
       "https://example.com/path",
       "https://example.com/path?id=34",
@@ -81,6 +88,7 @@
   {
     "description": "Port provided",
     "pattern": "example.com:123",
+    "expected_warning": null,
     "match": [
       "http://www.example.com:123/product?category=shoes&id_gen_men=23",
       "https://example.com:123/product?category=shoes&id_gen_men=23"
@@ -92,6 +100,7 @@
   {
     "description": "Port 80 ignored",
     "pattern": "example.com:80",
+    "expected_warning": null,
     "match": [
       "http://www.example.com:80/product?category=shoes&id_gen_men=23",
       "http://example.com/product?category=shoes&id_gen_men=23"
@@ -105,6 +114,7 @@
   {
     "description": "Port 80 ignored (II)",
     "pattern": "http://example.com:80",
+    "expected_warning": null,
     "match": [
       "http://www.example.com:80/product?category=shoes&id_gen_men=23",
       "http://example.com/product?category=shoes&id_gen_men=23"
@@ -118,6 +128,7 @@
   {
     "description": "Port 443 ignored",
     "pattern": "example.com:443",
+    "expected_warning": null,
     "match": [
       "https://example.com:443/product?category=shoes&id_gen_men=23",
       "https://example.com/product?category=shoes&id_gen_men=23"
@@ -131,6 +142,7 @@
   {
     "description": "Port 443 ignored (II)",
     "pattern": "https://example.com:443",
+    "expected_warning": null,
     "match": [
       "https://example.com:443/product?category=shoes&id_gen_men=23",
       "https://example.com/product?category=shoes&id_gen_men=23"
@@ -144,6 +156,7 @@
   {
     "description": "Messing with http, https, 80 and 443",
     "pattern": "https://example.com:80",
+    "expected_warning": null,
     "match": [
       "https://www.example.com:80/product?category=shoes&id_gen_men=23"
     ],
@@ -156,6 +169,7 @@
   {
     "description": "Messing with http, https, 80 and 443 (II)",
     "pattern": "http://example.com:443",
+    "expected_warning": null,
     "match": [
       "http://www.example.com:443/product?category=shoes&id_gen_men=23"
     ],
@@ -168,6 +182,7 @@
   {
     "description": "IPs also works",
     "pattern": "127.0.0.1",
+    "expected_warning": null,
     "match": [
       "http://127.0.0.1:80/product?category=shoes&id_gen_men=23",
       "https://127.0.0.1/product?category=shoes&id_gen_men=23"

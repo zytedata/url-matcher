@@ -35,6 +35,9 @@ Tracker = "https://github.com/zytedata/url-matcher/issues"
 Documentation = "https://url-matcher.readthedocs.io/"
 "Release notes" = "https://url-matcher.readthedocs.io/en/stable/changelog.html"
 
+[dependency-groups]
+docs = ["sphinx-rtd-theme"]
+
 [tool.hatch.version]
 path = "url_matcher/__version__.py"
 
@@ -70,6 +73,11 @@ strict = true
 module = "tests.*"
 allow_untyped_defs = true
 check_untyped_defs = true
+
+[tool.pytest]
+filterwarnings = [
+    "error",
+]
 
 [tool.ruff]
 line-length = 120

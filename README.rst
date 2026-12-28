@@ -72,19 +72,3 @@ To also run the linters and formatters against the staged files on every
 
 .. _pre-commit: https://pre-commit.com
 .. _tox: https://tox.wiki
-
-
-Using sphinx-autobuild
-~~~~~~~~~~~~~~~~~~~~~~
-
-When working on documentation, it is convenient to use sphinx-autobuild.
-First, run ``pip install -r docs/requirements.txt sphinx-autobuild``. Then run
-
-::
-
-    sphinx-autobuild docs docs/_build/html
-
-and then open http://127.0.0.1:8000/ in a browser, to see the current version
-of docs. A process would be running in a background, watching for docs changes;
-when docs are changed, a build is started, and the web page
-is refreshed automatically when the build is finished.
